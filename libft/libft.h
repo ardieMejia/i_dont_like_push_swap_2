@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 10:53:44 by arwan             #+#    #+#             */
-/*   Updated: 2026/08/30 08:36:59 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 14:33:39 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,6 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 void				ft_lstiter(t_list *lst, void (*f)(void *));
 t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
-char	*ft_ftoa(float n);
+char				*ft_ftoa(float n);
 
 #endif
