@@ -27,6 +27,30 @@ make
 ## AI Usage Disclosure
 - Some AI use in case when we clearly blocked for long periods
 
+## Simple sort — O(n²)
+
+A chunk-based sorting algorithm that divides stack A into smaller rank ranges and pushes each chunk to stack B. Values belonging to the current chunk are pushed to B, while smaller values are rotated within B to help organize their positions. Once all chunks are transferred, values are retrieved from highest to lowest rank and pushed back to stack A to achieve ascending order.
+
+## Medium sort — O(n√n)
+
+Bucket-based sorting algorithm that divides stack A into smaller rank ranges, pushes each bucket's values to stack B, and retrieves them in descending rank order. It optimizes rotations by choosing the shortest direction when bringing each value to the top of stack B before pushing it back to stack A. It also initially checks for already sorted values, and number of values less than 5.
+
+
+## Complex sort — O(n log n)
+
+A binary Radix Sort algorithm that assigns each value a rank based on its relative position, then sorts the stack bit by bit, starting from the least significant bit. For each bit, values with a 0 are pushed to stack B, while values with a 1 are rotated in stack A. Once all values are checked, stack B is pushed back to stack A. This process repeats for every bit until the stack is sorted in ascending order. It also initially checks for already sorted values, and number of values less than 5
+
+
+## Adaptive mode
+
+`disorder` is `0.0` for an already-sorted input and `1.0` for a fully reverse-sorted one. 
+`adaptive_start()` routes to the previous algo methods depending on the disorder value. If a specific strategy (`--simple`, `--medium`, `--complex`).
+
+| Disorder | Strategy used | Target class |
+| --- | --- | --- |
+| < 0.2 | `simple_sort` | O(n²) |
+| 0.2 – < 0.5 | `medium_sort` | O(n√n) |
+| ≥ 0.5 | `complex_sort` | O(n log n) |
 
 
 ## Strategy flags
