@@ -1,10 +1,12 @@
 # push_swap #
+/*This project has been created as part of the 42 curriculum by Arwan and Jayden.*/
+
 
 ## Description
 
 push_swap is a project with the purpose of sorting a stack of integers into ascending order, using a second stack (stack B) and a restricted set of operations, while minimizing the number of operations used.
 
-###### Example commands to run: ######
+## Instructions ##
 
 ``` shell
 make clean
@@ -21,8 +23,10 @@ make
 - <https://medium.com/@Selbouka/push-swap-easy-algorithm-56fd19bf2ee8>
 - <https://leofu890806.medium.com/push-swap-tutorial-fa746e6aba1e>
 - <https://medium.com/@ulysse.gks/push-swap-in-less-than-4200-operations-c292f034f6c0>
+
 ## AI Usage Disclosure
 - Some AI use in case when we clearly blocked for long periods
+
 
 
 ## Strategy flags
