@@ -1,0 +1,6 @@
+.dir-locals.el
+a.out
+.ccls-cache/
+*o
+compile_commands.json
+TAGS
