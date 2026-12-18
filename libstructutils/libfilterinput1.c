@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:10:59 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/18 20:34:16 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 22:48:52 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int	contain_duplicates(int **list_of_numbers, int length)
 {
 	int	i;
 	int	j;
-
 
 	if (!list_of_numbers || !*list_of_numbers || length <= 1)
 		return (0);
@@ -92,13 +91,12 @@ int	has_duplicates(t_stack *game_stack, char **argv)
 
 int	process_valid_input(t_stack *game_stack, int argc, char **argv)
 {
-	int			method_set;
-	int			bench_set;
-	int			i;
+	int	method_set;
+	int	bench_set;
+	int	i;
 
 	if (argc == 1)
 		return (0);
-
 	i = 1;
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
@@ -116,8 +114,7 @@ int	process_valid_input(t_stack *game_stack, int argc, char **argv)
 	return (1);
 }
 
-
-static int	count_tokens(int argc, char **argv)
+int	count_tokens(int argc, char **argv)
 {
 	int		i;
 	int		j;
@@ -139,40 +136,4 @@ static int	count_tokens(int argc, char **argv)
 		i++;
 	}
 	return (total);
-}
-
-char	**normalize_args(int *argc, char **argv)
-{
-	char	**res;
-	char	**split;
-	int		i;
-	int		j;
-	int		k;
-
-	res = ft_calloc(count_tokens(*argc, argv) + 1, sizeof(char *));
-	if (!res)
-		return (NULL);
-	res[0] = ft_strdup(argv[0]);
-	i = 1;
-	k = 1;
-	while (i < *argc)
-	{
-		split = ft_split(argv[i++], ' ');
-		j = 0;
-		while (split && split[j])
-			res[k++] = split[j++];
-		free(split);
-	}
-	*argc = k;
-	return (res);
-}
-
-void	free_args(char **argv)
-{
-	int	i;
-
-	i = 0;
-	while (argv && argv[i])
-		free(argv[i++]);
-	free(argv);
 }

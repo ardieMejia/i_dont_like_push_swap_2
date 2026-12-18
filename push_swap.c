@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:35:10 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/18 20:30:42 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 22:51:15 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,16 @@
 #include "libhardcode/libhardcode.h"
 #include "push_swap.h"
 #include "libprintutils/libprintutils.h"
+
+#include "getters/libgetters.h"
+#include "libft/libft.h"
+#include "libhardcode/libhardcode.h"
+#include "libprintutils/libprintutils.h"
+#include "libstructutils/libstructutils.h"
+#include "push_swap.h"
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 
 void	get_method_from_disorder(t_stack *game_stack)
 {
@@ -77,11 +87,6 @@ int	select_method(t_stack *game_stack)
 	return (0);
 }
 
-
-/* char **	normalize_args(int * argc, char ** argv){ */
-	
-/* } */
-
 void	run_sort(t_stack *game_stack, int *list_of_numbers, int count)
 {
 	fill_game_stack(game_stack, list_of_numbers, count);
@@ -96,9 +101,7 @@ int	main(int argc, char **argv)
 {
 	t_stack	*game_stack;
 	int		*list_of_numbers;
-	int num_count;
-
-
+	int		num_count;
 
 	if (argc == 1)
 		return (0);
@@ -112,8 +115,8 @@ int	main(int argc, char **argv)
 	if (num_count <= 0)
 		return (free_args(argv), exit_clean(game_stack, NULL, 0));
 	list_of_numbers = (int *)malloc(sizeof(int) * num_count);
-	if (!is_all_numbers(argv + game_stack->number_input_start,
-			&list_of_numbers, num_count))
+	if (!is_all_numbers(argv + game_stack->number_input_start, &list_of_numbers,
+			num_count))
 		return (free_args(argv), exit_clean(game_stack, list_of_numbers, 1));
 	run_sort(game_stack, list_of_numbers, num_count);
 	free_args(argv);

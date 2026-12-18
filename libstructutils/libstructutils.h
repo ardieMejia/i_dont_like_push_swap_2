@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:29:45 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/18 20:25:40 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 22:49:44 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ typedef enum s_method
 	COMPLEX,
 	ADAPTIVE
 }					t_method;
-
 
 typedef struct s_op_count
 {
@@ -93,7 +92,8 @@ int					process_first_arg_if_valid(t_stack *game_stack, int argc,
 						char **argv);
 int					process_second_arg_if_valid(t_stack *game_stack, int argc,
 						char **argv);
-int					process_valid_input(t_stack *game_stack, int argc, char **argv);
+int					process_valid_input(t_stack *game_stack, int argc,
+						char **argv);
 
 void				free_split_string(char **split_string);
 void				free_game(t_stack *game_stack);
@@ -103,11 +103,8 @@ int					exit_clean(t_stack *game_stack, int *list_of_numbers,
 int					get_at_i_aschar(t_blob *blob, char *string, int n);
 void				display_state_output(t_stack *game_stack);
 
-
-
-
-void	free_args(char **argv);
-char	**normalize_args(int *argc, char **argv);
-
+void				free_args(char **argv);
+char				**normalize_args(int *argc, char **argv);
+int					count_tokens(int argc, char **argv);
 
 #endif // LIBSTRUCTUTILS_H
