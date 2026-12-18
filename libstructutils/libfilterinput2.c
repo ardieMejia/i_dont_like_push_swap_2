@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:16:16 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/17 11:20:01 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 15:37:49 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,14 @@
 #include "libstructutils.h"
 #include "../getters/libgetters.h"
 
-int	is_valid_option_string(t_stack *game_stack, char **flags,
-		int number_input_start)
+int	is_valid_option_string(t_stack *game_stack, char **flags)
 {
 	int	result;
 	int	i;
 
 	result = 1;
 	i = 1;
-	while (i < number_input_start)
+	while (i < game_stack->number_input_start)
 	{
 		if (!(!ft_strncmp(flags[i], "--simple", 9)
 				|| !ft_strncmp(flags[i], "--medium", 9)
@@ -53,7 +52,7 @@ int	parse_method(char *flag)
 	return (-1);
 }
 
-int	set_method_enum(t_stack *game_stack, char **flags, int number_input_start)
+int	set_method_enum(t_stack *game_stack, char **flags)
 {
 	int	i;
 	int	parsed_m;
@@ -61,7 +60,7 @@ int	set_method_enum(t_stack *game_stack, char **flags, int number_input_start)
 
 	method_set = 0;
 	i = 1;
-	while (i < number_input_start)
+	while (i < game_stack->number_input_start)
 	{
 		parsed_m = parse_method(flags[i]);
 		if (parsed_m != -1)
@@ -83,7 +82,7 @@ int	parse_bench(char *flag)
 	return (-1);
 }
 
-int	set_bench(t_stack *game_stack, char **flags, int number_input_start)
+int	set_bench(t_stack *game_stack, char **flags)
 {
 	int	i;
 	int	parsed_b;
@@ -91,7 +90,7 @@ int	set_bench(t_stack *game_stack, char **flags, int number_input_start)
 
 	bench_set = 0;
 	i = 1;
-	while (i < number_input_start)
+	while (i < game_stack->number_input_start)
 	{
 		parsed_b = parse_bench(flags[i]);
 		if (parsed_b != -1)

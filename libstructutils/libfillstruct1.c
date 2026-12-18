@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:23:35 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/17 11:19:22 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 15:34:18 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ t_stack	*init_stack(void)
 	game_stack->bench = false;
 	game_stack->adaptive_on = false;
 	game_stack->method = ADAPTIVE;
+	game_stack->number_input_start = 1;
 	return (game_stack);
 }
 
