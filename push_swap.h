@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:41:23 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 11:55:21 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 20:15:20 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,7 @@ int		get_max_bit(int size);
 void	get_method_from_disorder(t_stack *game_stack);
 void	adaptive_start(t_stack *game_stack);
 int		select_method(t_stack *game_stack);
+
+char **	normalize_args(int * argc, char ** argv);
 
 #endif // PUSH_SWAP_H

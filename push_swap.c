@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:35:10 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/18 15:38:23 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 20:30:42 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,11 @@ int	select_method(t_stack *game_stack)
 	return (0);
 }
 
+
+/* char **	normalize_args(int * argc, char ** argv){ */
+	
+/* } */
+
 void	run_sort(t_stack *game_stack, int *list_of_numbers, int count)
 {
 	fill_game_stack(game_stack, list_of_numbers, count);
@@ -91,21 +96,26 @@ int	main(int argc, char **argv)
 {
 	t_stack	*game_stack;
 	int		*list_of_numbers;
+	int num_count;
+
 
 
 	if (argc == 1)
 		return (0);
+	argv = normalize_args(&argc, argv);
+	if (!argv)
+		return (1);
 	game_stack = init_stack();
 	if (!process_valid_input(game_stack, argc, argv))
-	{
-		return (exit_clean(game_stack, NULL, 1));
-	}
-	if (argc - game_stack->number_input_start == 0)
-		return (exit_clean(game_stack, NULL, 0));
-	list_of_numbers = (int *)malloc(sizeof(int) * (argc - game_stack->number_input_start));
-	if (!is_all_numbers(argv + game_stack->number_input_start, &list_of_numbers, argc
-			- game_stack->number_input_start))
-		return (exit_clean(game_stack, list_of_numbers, 1));
-	run_sort(game_stack, list_of_numbers, argc - game_stack->number_input_start);
+		return (free_args(argv), exit_clean(game_stack, NULL, 1));
+	num_count = argc - game_stack->number_input_start;
+	if (num_count <= 0)
+		return (free_args(argv), exit_clean(game_stack, NULL, 0));
+	list_of_numbers = (int *)malloc(sizeof(int) * num_count);
+	if (!is_all_numbers(argv + game_stack->number_input_start,
+			&list_of_numbers, num_count))
+		return (free_args(argv), exit_clean(game_stack, list_of_numbers, 1));
+	run_sort(game_stack, list_of_numbers, num_count);
+	free_args(argv);
 	return (exit_clean(game_stack, list_of_numbers, 0));
 }

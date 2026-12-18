@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:29:45 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/18 15:36:49 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 20:25:40 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,5 +102,12 @@ int					exit_clean(t_stack *game_stack, int *list_of_numbers,
 
 int					get_at_i_aschar(t_blob *blob, char *string, int n);
 void				display_state_output(t_stack *game_stack);
+
+
+
+
+void	free_args(char **argv);
+char	**normalize_args(int *argc, char **argv);
+
 
 #endif // LIBSTRUCTUTILS_H
