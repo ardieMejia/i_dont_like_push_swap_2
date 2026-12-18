@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:10:59 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/17 11:19:46 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/18 14:02:42 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,26 +18,23 @@
 
 int	contain_duplicates(int **list_of_numbers, int length)
 {
-	int	duplicate;
 	int	i;
 	int	j;
 
-	duplicate = 0;
+
+	if (!list_of_numbers || !*list_of_numbers || length <= 1)
+		return (0);
 	i = 0;
 	j = 0;
 	while (i < length)
 	{
-		j = 0;
-		duplicate = 0;
-		while (j++ < length)
+		j = i + 1;
+		while (j < length)
 		{
-			if (i == j)
-				continue ;
 			if ((*list_of_numbers)[i] == (*list_of_numbers)[j])
-				duplicate++;
+				return (1);
+			j++;
 		}
-		if (duplicate > 0)
-			return (1);
 		i++;
 	}
 	return (0);
@@ -96,12 +93,10 @@ int	has_duplicates(t_stack *game_stack, char **argv, int number_input_start)
 int	process_valid_input(t_stack *game_stack, int argc, char **argv,
 		int *number_input_start)
 {
-	t_method	temp_method;
 	int			method_set;
 	int			bench_set;
 	int			i;
 
-	temp_method = ADAPTIVE;
 	if (argc == 1)
 		return (0);
 	i = 1;
