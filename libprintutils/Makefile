@@ -1,13 +1,21 @@
-TARGET=libprintutils.a
+NAME=libprintutils.a
 CC=gcc
+OBJ=libprintbench1.o libprintbench2.o libprintbench3.o libprintop.o
 
-OBJECTS=libprintbench1.o libprintbench2.o libprintbench3.o libprintop.o
+all:$(NAME)
 
-$(TARGET): $(OBJECTS)
-	ar rc $(TARGET) $(OBJECTS)
+$(NAME): $(OBJ)
+	ar rc $(NAME) $(OBJ)
 
-$(OBJECTS): %.o: %.c
+$(OBJ): %.o: %.c
 	$(CC) -shared -c -fPIC $^ -o $@
 
 clean:
-	rm -f  *.o *.a
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

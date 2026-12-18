@@ -1,12 +1,20 @@
-TARGET=liboperations.a
+NAME=liboperations.a
 CC=gcc
-OBJECTS=liboperations1.o liboperations2.o
+OBJ=liboperations1.o liboperations2.o
 
-$(TARGET): $(OBJECTS)
-	ar rc $(TARGET) $(OBJECTS)
+all:$(NAME)
+$(NAME): $(OBJ)
+	ar rc $(NAME) $(OBJ)
 
-$(OBJECTS): %.o: %.c
+$(OBJ): %.o: %.c
 	$(CC) -shared -c -fPIC $^ -o $@
 
 clean:
-	rm -f  *.o *.a
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

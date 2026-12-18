@@ -1,14 +1,23 @@
-TARGET=libhardcode.a
+NAME=libhardcode.a
 CC=gcc
-OBJECTS=libhardcode1.o \
+OBJ=libhardcode1.o \
 libhardcode2.o \
 libhardcode3.o
 
-$(TARGET): $(OBJECTS)
-	ar rc $(TARGET) $(OBJECTS)
+all:$(NAME)
 
-$(OBJECTS): %.o: %.c
+$(NAME): $(OBJ)
+	ar rc $(NAME) $(OBJ)
+
+$(OBJ): %.o: %.c
 	$(CC) -shared -c -fPIC $^ -o $@
 
 clean:
-	rm -f  *.o *.a
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

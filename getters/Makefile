@@ -1,12 +1,21 @@
-TARGET=libgetters.a
+NAME=libgetters.a
 CC=gcc
-OBJECTS=libgetters1.o libgetters2.o
+OBJ=libgetters1.o libgetters2.o
 
-$(TARGET): $(OBJECTS)
-	ar rc $(TARGET) $(OBJECTS)
+all:$(NAME)
 
-$(OBJECTS): %.o: %.c
+$(NAME): $(OBJ)
+	ar rc $(NAME) $(OBJ)
+
+$(OBJ): %.o: %.c
 	$(CC) -shared -c -fPIC $^ -o $@
 
 clean:
-	rm -f  *.o *.a
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
