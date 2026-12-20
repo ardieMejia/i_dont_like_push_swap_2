@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:29:45 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/18 22:49:44 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/20 11:38:16 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ typedef struct s_stack
 	char			*list_of_operations;
 	bool			bench;
 	bool			adaptive_on;
+	bool			count;
 	int				number_input_start;
 	t_method		method;
 	t_op_count		op_count;

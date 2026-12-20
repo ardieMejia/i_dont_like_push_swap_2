@@ -29,16 +29,26 @@ make
 
 ## Simple sort — O(n²)
 
-A chunk-based sorting algorithm that divides stack A into smaller rank ranges and pushes each chunk to stack B. Values belonging to the current chunk are pushed to B, while smaller values are rotated within B to help organize their positions. Once all chunks are transferred, values are retrieved from highest to lowest rank and pushed back to stack A to achieve ascending order.
+A chunk-based sorting algorithm that divides stack A into smaller rank ranges and pushes each chunk to stack B. Values belonging to the current chunk are pushed to B, while smaller values are rotated within B to help organize their positions. Once all chunks are transferred, values are retrieved from highest to lowest rank and pushed back to stack A to achieve ascending order. 
+
+Unlike medium sort, you take a massive list, chop it into equal pieces that fit in memory, and sort each piece independently. Because the values across chunks are mixed (unsorted within each chunk), you still have to weave all the sorted chunks back together at the end. (Sort First, Organize Later).
+
+For values of 5 or less, the operations are hardcoded.
 
 ## Medium sort — O(n√n)
 
-Bucket-based sorting algorithm that divides stack A into smaller rank ranges, pushes each bucket's values to stack B, and retrieves them in descending rank order. It optimizes rotations by choosing the shortest direction when bringing each value to the top of stack B before pushing it back to stack A. It also initially checks for already sorted values, and number of values less than 5.
+Bucket-based sorting algorithm that divides stack A into smaller rank ranges, pushes each bucket's values to stack B, and retrieves them in descending rank order. It optimizes rotations by choosing the shortest direction when bringing each value to the top of stack B before pushing it back to stack A. 
+
+The main difference between this and simple sort is that, You create ordered bins (e.g., 0–10, 11–20, 21–30) and drop each number into its matching bin. (Organize First, Sort Later).
+
+For values of 5 or less, the operations are hardcoded.
 
 
 ## Complex sort — O(n log n)
 
-A binary Radix Sort algorithm that assigns each value a rank based on its relative position, then sorts the stack bit by bit, starting from the least significant bit. For each bit, values with a 0 are pushed to stack B, while values with a 1 are rotated in stack A. Once all values are checked, stack B is pushed back to stack A. This process repeats for every bit until the stack is sorted in ascending order. It also initially checks for already sorted values, and number of values less than 5
+A binary Radix Sort algorithm that assigns each value a rank based on its relative position, then sorts the stack bit by bit, starting from the least significant bit. For each bit, values with a 0 are pushed to stack B, while values with a 1 are rotated in stack A. Once all values are checked, stack B is pushed back to stack A. This process repeats for every bit until the stack is sorted in ascending order. It also initially checks for already sorted values, and number of values less than 5. 
+
+For values of 5 or less, the operations are hardcoded.
 
 
 ## Adaptive mode

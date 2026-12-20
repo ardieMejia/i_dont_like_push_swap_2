@@ -21,8 +21,10 @@ all: $(NAME)
 $(NAME): $(LIBS) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) -o $(NAME)
 
-$(LIBS):
+$(LIBS): FORCE
 	$(MAKE) -C $(dir $@)
+
+FORCE:
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -47,4 +49,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re FORCE
